@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="46%" cy="32%" r="76%">
+      <stop offset="0%" stop-color="#271248"/>
+      <stop offset="100%" stop-color="#0c0816"/>
+    </radialGradient>
+    <linearGradient id="viceSunset" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4460ca"/>
+      <stop offset="20%" stop-color="#703fbb"/>
+      <stop offset="34%" stop-color="#a938bb"/>
+      <stop offset="46%" stop-color="#cd46a0"/>
+      <stop offset="57%" stop-color="#ec709b"/>
+      <stop offset="70%" stop-color="#fc6d7d"/>
+      <stop offset="86%" stop-color="#ff9150"/>
+      <stop offset="100%" stop-color="#ffa250"/>
+    </linearGradient>
+    <path id="wGlyph" d="M 0 0 L 8.2 0 L 10.9 18.2 L 14.9 0 L 22.1 0 L 26.1 18.2 L 28.8 0 L 37 0 L 31.1 30 L 23.1 30 L 18.5 12.6 L 13.9 30 L 5.9 30 Z"/>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <g transform="translate(6, 13.5)">
+    <use href="#wGlyph" fill="#f7f1ff"/>
+  </g>
+  <g transform="translate(19.5, 19.5)">
+    <use href="#wGlyph" fill="none" stroke="#18052b" stroke-width="5.4" stroke-linejoin="round"/>
+    <use href="#wGlyph" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+    <use href="#wGlyph" fill="url(#viceSunset)"/>
+  </g>
+</svg>

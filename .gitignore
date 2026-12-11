@@ -1,0 +1,12 @@
+.DS_Store
+site_manifest.json
+assets/hero_local_grid.mp4
+assets/hero_local_grid_poster.jpg
+assets/hero_reel.mp4
+assets/cases/*/t_layout.mp4
+assets/cases/*/hero_clip.mp4
+assets/cases/*/source_rgb.mp4
+assets/cases/*/source_depth.mp4
+assets/cases/*/source_anchor.mp4
+assets/cases/*/source_metadata.json
+assets/method/*.sha256
