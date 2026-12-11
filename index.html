@@ -84,6 +84,8 @@
     .hero-affils span { display:inline-block; margin:0 11px; }
     .hero-affils sup { margin-right:3px; color:var(--gold); font-size:10px; font-weight:700; }
     .hero-notes { margin:6px auto 0; color:rgba(159,144,178,.88); font-size:12px; line-height:1.4; font-weight:500; letter-spacing:.03em; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-top:20px; }
+    .hero-actions .btn-editorial { min-height:40px; padding:0 18px; font-size:11.5px; backdrop-filter:blur(8px); }
     .scroll-cue { position:absolute; z-index:3; left:50%; bottom:24px; width:22px; height:22px; transform:translateX(-50%); opacity:.76; }
     .scroll-cue::before { position:absolute; left:5px; top:3px; width:10px; height:10px; border-right:1.8px solid var(--cream); border-bottom:1.8px solid var(--cream); transform:rotate(45deg); content:""; }
 
@@ -95,7 +97,7 @@
     .spread-summary { margin:0; color:var(--cream-soft); font-size:17px; line-height:1.68; }
 
     /* Overview: Editorial credits bar + asymmetric manifesto */
-    .thesis-section { position:relative; padding:76px 0 116px; background:radial-gradient(ellipse 75% 42% at 50% 0%,rgba(205,70,160,.11),transparent 70%),var(--night); }
+    .thesis-section { position:relative; padding:92px 0 100px; background:radial-gradient(ellipse 75% 42% at 50% 0%,rgba(205,70,160,.11),transparent 70%),var(--night); }
 
     /* Dedicated Demo Video Cinema Spread */
     .video-section { padding:108px 0 118px; border-top:1px solid var(--hairline); background:radial-gradient(ellipse 72% 40% at 78% 0%,rgba(255,156,110,.09),transparent 70%),linear-gradient(180deg,var(--night) 0%,var(--night-elev) 100%); }
@@ -212,10 +214,10 @@
     .gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:24px; row-gap:38px; margin-top:38px; }
     .gallery-case { min-width:0; display:flex; flex-direction:column; }
     .gallery-case.is-hidden { display:none; }
-    .gallery-case-header { display:flex; flex-direction:column; align-items:flex-start; gap:3px; margin-bottom:10px; }
+    .gallery-case-header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; }
     .case-kicker { margin:0 0 2px; color:var(--cream-muted); font:700 10px/1.2 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; }
-    .gallery-case h3 { margin:0; color:var(--cream); font-size:17px; line-height:1.25; font-weight:700; letter-spacing:-.01em; }
-    .case-meta { margin:2px 0 0; color:var(--peach); font:600 11px/1.25 var(--font-sans); letter-spacing:.07em; text-transform:uppercase; text-align:left; }
+    .gallery-case h3 { margin:0; color:var(--cream); font-size:16px; line-height:1.25; font-weight:700; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .case-meta { margin:0; flex:none; color:var(--peach); font:600 10.5px/1.2 var(--font-sans); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
     .interactive-viewer { position:relative; min-width:0; margin:0; overflow:hidden; aspect-ratio:704/480; border:1px solid var(--hairline); border-radius:2px; background:var(--canvas); box-shadow:0 16px 38px rgba(4,2,10,.36); touch-action:none; cursor:crosshair; user-select:none; }
     .viewer-poster { position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; transition:opacity .15s ease; }
     .interactive-viewer.is-ready .viewer-poster { opacity:0; }
@@ -375,6 +377,12 @@
             <span><sup>3</sup>VAST</span>
           </p>
           <p class="hero-notes">* Equal contribution &nbsp;&middot;&nbsp; &dagger; Corresponding author</p>
+          <div class="hero-actions" aria-label="Paper resources">
+            <a class="btn-editorial btn-editorial-primary" href="https://arxiv.org/abs/2612.16406" target="_blank" rel="noopener">arXiv</a>
+            <a class="btn-editorial" href="https://arxiv.org/pdf/2612.16406" target="_blank" rel="noopener">PDF</a>
+            <a class="btn-editorial" href="#video">Demo Video</a>
+            <a class="btn-editorial" href="#citation">BibTeX</a>
+          </div>
         </div>
         <span class="scroll-cue" aria-hidden="true"></span>
       </div>
@@ -382,53 +390,25 @@
 
     <section class="thesis-section" id="overview" aria-labelledby="overview-title">
       <div class="shell">
-        <div class="credits-strip" aria-label="Authors and paper resources">
-          <div>
-            <p class="credits-venue">AAAI 2027</p>
-            <p class="author-list">
-              <span>Zeyi Zheng<sup>1*</sup></span>
-              <span>Xinyang Li<sup>2,3*</sup></span>
-              <span>Peng Wang<sup>3</sup></span>
-              <span>Yan-Pei Cao<sup>3</sup></span>
-              <span>Ran Yi<sup>1&dagger;</sup></span>
-            </p>
-            <p class="affil-list">
-              <span><sup>1</sup>Shanghai Jiao Tong University</span>
-              <span><sup>2</sup>Xiamen University</span>
-              <span><sup>3</sup>VAST</span>
-            </p>
-            <p class="author-notes">* Equal contribution &nbsp;&middot;&nbsp; &dagger; Corresponding author</p>
-          </div>
-          <div class="paper-actions">
-            <a class="btn-editorial btn-editorial-primary" href="https://arxiv.org/abs/2612.16406" target="_blank" rel="noopener">arXiv</a>
-            <a class="btn-editorial" href="https://arxiv.org/pdf/2612.16406" target="_blank" rel="noopener">PDF</a>
-            <a class="btn-editorial" href="#video">Demo Video</a>
-            <a class="btn-editorial" href="#citation">BibTeX</a>
-          </div>
-        </div>
-
         <div class="manifesto-grid">
           <div class="manifesto-headline">
             <p class="eyebrow">Overview</p>
             <h2 id="overview-title" class="display-gradient">Persistent 3D scenes<br>inside video diffusion.</h2>
           </div>
           <div class="manifesto-body">
-            <p>Camera-conditioned video diffusion models generate coherent views along a given camera trajectory, but output only 2D frames rather than an explicit 3D scene. WorldWithin maintains learnable, pixel-unaligned scene registers alongside video tokens inside Wan2.2 TI2V 5B and decodes them directly into a single world-space 3D Gaussian Splatting (3DGS) scene.</p>
+            <p>WorldWithin maintains learnable, pixel-unaligned scene registers alongside video tokens inside Wan2.2 TI2V 5B, decoding them directly into one reusable world-space 3D Gaussian scene in four sampling steps.</p>
             <div class="spec-ledger" aria-label="WorldWithin reference inference configuration">
               <div class="spec-item">
                 <strong>0.38M</strong>
                 <span>Gaussians</span>
-                <p>2,640 registers &times; 12&times;12 local fields.</p>
               </div>
               <div class="spec-item">
                 <strong>4 Steps</strong>
                 <span>Distilled Sampling</span>
-                <p>Joint video and 3DGS generation.</p>
               </div>
               <div class="spec-item">
                 <strong>3 Sec</strong>
                 <span>Single A800</span>
-                <p>480&times;704 generation and rendering.</p>
               </div>
             </div>
           </div>
@@ -438,12 +418,8 @@
 
     <section class="video-section" id="video" aria-labelledby="video-title">
       <div class="shell">
-        <div class="spread-header">
-          <div>
-            <p class="eyebrow">Demo Video</p>
-            <h2 class="display-title" id="video-title">74-second walkthrough<br><span class="display-gradient">with sound.</span></h2>
-          </div>
-          <p class="spread-summary">Watch the full three-phase pipeline in motion&mdash;from Phase I structured initialization at d<sub>0</sub> = 1 and Phase II rendering refinement with NVS loss to Phase III 4-step Cross-Mode DMD distillation (50s &rarr; 3s) and T2V / I2V world galleries.</p>
+        <div style="margin-bottom:32px;">
+          <h2 class="display-title" id="video-title">Demo <span class="display-gradient">Video.</span></h2>
         </div>
         <figure class="demo-video-figure">
           <div class="demo-video-frame">
@@ -451,7 +427,7 @@
               <source src="assets/worldwithin_demo.mp4" type="video/mp4">
             </video>
             <button class="demo-play-overlay" type="button" data-demo-play aria-label="Play WorldWithin demo video with sound">
-              <span class="demo-play-pill"><span class="demo-play-tri" aria-hidden="true"></span><span>Play Demo &middot; 1:14</span></span>
+              <span class="demo-play-pill"><span class="demo-play-tri" aria-hidden="true"></span><span>Play Demo</span></span>
             </button>
           </div>
           <div class="video-chapters" role="group" aria-label="Demo video chapters">
@@ -462,11 +438,6 @@
             <button class="chapter-btn" type="button" data-chapter-time="50.7"><span class="chapter-time">0:51</span> T2V Gallery</button>
             <button class="chapter-btn" type="button" data-chapter-time="59.6"><span class="chapter-time">1:00</span> I2V Styles</button>
           </div>
-          <figcaption class="hero-caption">
-            <h3>End-to-end visual walkthrough of WorldWithin&rsquo;s native world-space 3DGS generation, ablation sweeps, and real single-A800 4-step denoising rollouts.</h3>
-            <p>1080p &middot; 30 fps &middot; Stereo Audio</p>
-          </figcaption>
-          <p class="video-credit">Music: &ldquo;Berlin Town&rdquo; by Kjartan Abel (CC-BY).</p>
         </figure>
       </div>
     </section>
@@ -478,23 +449,21 @@
             <p class="eyebrow">Qualitative Overview</p>
             <h2 class="display-title">RGB, depth, and<br><span class="display-gradient">register anchors.</span></h2>
           </div>
-          <p class="spread-summary">Each clip is rendered from a single generated 3DGS scene along the input camera trajectory. In the anchor maps, all Gaussians decoded from the same scene register share a fixed pseudocolor, directly showing how the same register-decoded surfaces persist across changing viewpoints.</p>
+          <p class="spread-summary">Each clip renders one persistent 3DGS along the camera path. Shared anchor colors trace Gaussians from the same register across viewpoints.</p>
         </div>
         <figure class="hero-figure">
           <div class="hero-showcase">
             <div class="hero-media">
               <video data-hero-video muted loop playsinline preload="metadata" poster="assets/hero_global_grid_poster.jpg"><source src="assets/hero_global_grid.mp4" type="video/mp4"></video>
-              <span class="variant-badge">RGB &middot; Depth &middot; Anchors</span>
               <button class="media-button hero-toggle" data-hero-toggle type="button" aria-label="Play showcase" title="Play or pause showcase"><span class="pause-glyph" aria-hidden="true"><i></i><i></i></span><span class="play-glyph" aria-hidden="true"></span></button>
             </div>
           </div>
-          <figcaption class="hero-caption"><h3>Synchronized sweep across 12 generated scenes (T2V &amp; I2V) rendered as RGB, expected depth, and per-register anchor maps.</h3><p>380,160 Gaussians &middot; 4-step sampling</p></figcaption>
         </figure>
         <div class="editorial-break">
           <div>
             <p class="eyebrow">Quantitative Summary</p>
             <h2 class="display-gradient">High consistency at<br>10&times; fewer Gaussians.</h2>
-            <p class="editorial-break-lead">Across matched-camera T2V benchmarks (RE10K, DL3DV) and single-image WorldScore-Static (Common200), WorldWithin ranks first in 3D and photometric consistency under a fixed 0.38M Gaussian budget.</p>
+            <p class="editorial-break-lead">Ranks 1st in 3D and photometric consistency across T2V (RE10K, DL3DV) and I2V (WorldScore-Static) at 0.38M Gaussians.</p>
           </div>
           <div class="bench-ledger">
             <div class="bench-group">
@@ -503,7 +472,7 @@
               <div class="bench-row"><span class="bench-label">3D Consistency</span><span class="bench-val">89.83<small>1st</small></span></div>
               <div class="bench-row"><span class="bench-label">Photometric Consistency</span><span class="bench-val">94.16<small>1st</small></span></div>
               <div class="bench-row"><span class="bench-label">Gaussian Budget / Time</span><span class="bench-val">0.38M<small>/ 3 s</small></span></div>
-              <p class="bench-footnote">Compared against WonderJourney, WonderWorld, LucidDreamer, and FlashWorld (4.06M GS, 8 s).</p>
+              <p class="bench-footnote">vs. WonderJourney, WonderWorld, LucidDreamer, FlashWorld (4.06M GS).</p>
             </div>
             <div class="bench-group">
               <h3>T2V &middot; Matched-Camera (RE10K / DL3DV)</h3>
@@ -511,7 +480,7 @@
               <div class="bench-row"><span class="bench-label">Photometric Consistency</span><span class="bench-val">0.80 / 0.46<small>1st</small></span></div>
               <div class="bench-row"><span class="bench-label">CLIPScore</span><span class="bench-val">31.87 / 32.74<small>1st</small></span></div>
               <div class="bench-row"><span class="bench-label">Q-Align IQA</span><span class="bench-val">3.01 / 2.90<small>2nd</small></span></div>
-              <p class="bench-footnote">200 RE10K test and 200 held-out DL3DV scenes against Director3D, Prometheus, SplatFlow, and FlashWorld.</p>
+              <p class="bench-footnote">200 RE10K / 200 DL3DV scenes vs. Director3D, Prometheus, SplatFlow, FlashWorld.</p>
             </div>
           </div>
         </div>
@@ -530,7 +499,6 @@
             <button class="method-figure-image" type="button" data-figure-expand data-figure-src="assets/method/native_scene_comparison.png?v=cbee127bf689" data-figure-title="Post-hoc lifting versus native world-space scene generation" aria-label="Open the full native scene generation comparison figure"><img src="assets/method/native_scene_comparison.png?v=cbee127bf689" alt=""></button>
             <div class="method-caption-row">
               <figcaption>Paradigm contrast: post-hoc lifting from decoded views (top) vs. native scene registers inside the DiT (bottom).</figcaption>
-              <button class="figure-expand-action" type="button" data-figure-expand data-figure-src="assets/method/native_scene_comparison.png?v=cbee127bf689" data-figure-title="Post-hoc lifting versus native world-space scene generation">Full &nearr;</button>
             </div>
           </figure>
         </div>
@@ -546,7 +514,6 @@
               <button class="method-figure-image" type="button" data-figure-expand data-figure-src="assets/method/phase1_initialization.png?v=d3b4c2f24f3c" data-figure-title="Phase I structured scene initialization" aria-label="Open the full Phase I initialization figure"><img src="assets/method/phase1_initialization.png?v=d3b4c2f24f3c" alt=""></button>
               <div class="method-caption-row">
                 <figcaption>Temporary camera-aligned scaffold used only in Phase I to initialize visible local Gaussian fields before Phase II refinement.</figcaption>
-                <button class="figure-expand-action" type="button" data-figure-expand data-figure-src="assets/method/phase1_initialization.png?v=d3b4c2f24f3c" data-figure-title="Phase I structured scene initialization">Full &nearr;</button>
               </div>
             </figure>
           </div>
@@ -564,7 +531,6 @@
             <button class="method-figure-image" type="button" data-figure-expand data-figure-src="assets/method/training_overview.png?v=ca5f36b0899f" data-figure-title="Joint learning and scene distillation" aria-label="Open the full training overview figure"><img src="assets/method/training_overview.png?v=ca5f36b0899f" alt=""></button>
             <div class="method-caption-row">
               <figcaption>Overview of the training pipeline. Joint learning combines Phase I structured initialization and Phase II rendering refinement; four-step distillation scores both direct video and rendered scene latents alongside a source-camera consistency loss.</figcaption>
-              <button class="figure-expand-action" type="button" data-figure-expand data-figure-src="assets/method/training_overview.png?v=ca5f36b0899f" data-figure-title="Joint learning and scene distillation">Full Figure &nearr;</button>
             </div>
           </figure>
           <div class="method-notes">
@@ -583,7 +549,7 @@
             <p class="eyebrow">Interactive Results</p>
             <h2 class="display-title" id="gallery-title">Text- and image-to-scene<br><span class="display-gradient">gallery.</span></h2>
           </div>
-          <p class="spread-summary">21 generated scenes across photorealistic, anime, cyberpunk, and Chinese ink-painting styles. Every viewer renders a single static 3DGS scene with synchronized RGB, expected depth, and per-register anchor colors.</p>
+          <p class="spread-summary">21 static 3DGS scenes across photorealistic, anime, cyberpunk, and ink-wash styles.</p>
         </div>
         <div class="gallery-toolbar">
           <div class="filter-tabs" role="tablist" aria-label="Filter gallery by generation mode">
@@ -591,16 +557,13 @@
             <button class="filter-tab" type="button" role="tab" aria-selected="false" data-gallery-filter="t2v">Text-to-Scene &middot; 9</button>
             <button class="filter-tab" type="button" role="tab" aria-selected="false" data-gallery-filter="i2v">Image-to-Scene &middot; 12</button>
           </div>
-          <p class="gallery-hint">Hover to move the split across RGB, Depth, and Anchor Color &middot; Click to play or pause</p>
+          <p class="gallery-hint">Hover to split &middot; Click to pause</p>
         </div>
         <div class="gallery-grid">
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; WorldScore #316</p>
-            <h3>Vintage Car Exhibit</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Push in</p>
+          <h3>Vintage Car Exhibit</h3>
+          <p class="case-meta">T2V &middot; Push in</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_worldscore_0316/t_layout_poster.jpg" alt="T-layout preview for Vintage Car Exhibit">
@@ -617,11 +580,8 @@
       </article>
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; WorldScore #417</p>
-            <h3>Tech Startup Lounge</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Pull out</p>
+          <h3>Tech Startup Lounge</h3>
+          <p class="case-meta">T2V &middot; Pull out</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_worldscore_0417/t_layout_poster.jpg" alt="T-layout preview for Tech Startup Lounge">
@@ -638,11 +598,8 @@
       </article>
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; WorldScore #776</p>
-            <h3>Charming Suburban Houses</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Orbit left</p>
+          <h3>Charming Suburban Houses</h3>
+          <p class="case-meta">T2V &middot; Orbit left</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_worldscore_0776/t_layout_poster.jpg" alt="T-layout preview for Charming Suburban Houses">
@@ -659,11 +616,8 @@
       </article>
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; WorldScore #277</p>
-            <h3>Hotel Lobby</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Orbit right</p>
+          <h3>Hotel Lobby</h3>
+          <p class="case-meta">T2V &middot; Orbit right</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_worldscore_0277/t_layout_poster.jpg" alt="T-layout preview for Hotel Lobby">
@@ -680,11 +634,8 @@
       </article>
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; WorldScore #455</p>
-            <h3>Library Nook</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Pan right</p>
+          <h3>Library Nook</h3>
+          <p class="case-meta">T2V &middot; Pan right</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_worldscore_0455/t_layout_poster.jpg" alt="T-layout preview for Library Nook">
@@ -701,11 +652,8 @@
       </article>
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; RealEstate10K</p>
-            <h3>Home Office</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Matched camera</p>
+          <h3>Home Office</h3>
+          <p class="case-meta">T2V &middot; Matched camera</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_re10k_19360b0b524f15ba/t_layout_poster.jpg" alt="T-layout preview for Home Office">
@@ -722,11 +670,8 @@
       </article>
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; RealEstate10K</p>
-            <h3>Colorful Bedroom</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Matched camera</p>
+          <h3>Colorful Bedroom</h3>
+          <p class="case-meta">T2V &middot; Matched camera</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_re10k_1c30239815f91334/t_layout_poster.jpg" alt="T-layout preview for Colorful Bedroom">
@@ -743,11 +688,8 @@
       </article>
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; RealEstate10K</p>
-            <h3>White Kitchen</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Matched camera</p>
+          <h3>White Kitchen</h3>
+          <p class="case-meta">T2V &middot; Matched camera</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_re10k_01ee01dbb3b36a48/t_layout_poster.jpg" alt="T-layout preview for White Kitchen">
@@ -764,11 +706,8 @@
       </article>
       <article class="gallery-case" data-mode="t2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">T2V &middot; RealEstate10K</p>
-            <h3>Orange-Wall Living Room</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Matched camera</p>
+          <h3>Orange-Wall Living Room</h3>
+          <p class="case-meta">T2V &middot; Matched camera</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/t2v_re10k_02ecb10e9363e210/t_layout_poster.jpg" alt="T-layout preview for Orange-Wall Living Room">
@@ -785,11 +724,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #826</p>
-            <h3>Forest Trail Discovery</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Move left</p>
+          <h3>Forest Trail Discovery</h3>
+          <p class="case-meta">I2V &middot; Move left</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_0826/t_layout_poster.jpg" alt="T-layout preview for Forest Trail Discovery">
@@ -806,11 +742,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #167</p>
-            <h3>Sunlit Living Room</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Move right</p>
+          <h3>Sunlit Living Room</h3>
+          <p class="case-meta">I2V &middot; Move right</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_0167/t_layout_poster.jpg" alt="T-layout preview for Sunlit Living Room">
@@ -827,11 +760,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #32</p>
-            <h3>Modern Kitchen Scene</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Push in</p>
+          <h3>Modern Kitchen Scene</h3>
+          <p class="case-meta">I2V &middot; Push in</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_0032/t_layout_poster.jpg" alt="T-layout preview for Modern Kitchen Scene">
@@ -848,11 +778,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #175</p>
-            <h3>Serene Garden View</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Move right</p>
+          <h3>Serene Garden View</h3>
+          <p class="case-meta">I2V &middot; Move right</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_0175/t_layout_poster.jpg" alt="T-layout preview for Serene Garden View">
@@ -869,11 +796,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #134</p>
-            <h3>Morning Sunflower Garden</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Move left</p>
+          <h3>Morning Sunflower Garden</h3>
+          <p class="case-meta">I2V &middot; Move left</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_0134/t_layout_poster.jpg" alt="T-layout preview for Morning Sunflower Garden">
@@ -890,11 +814,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #72</p>
-            <h3>Modern Kitchen, Stove, Sink</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Push in</p>
+          <h3>Modern Kitchen, Stove, Sink</h3>
+          <p class="case-meta">I2V &middot; Push in</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_0072/t_layout_poster.jpg" alt="T-layout preview for Modern Kitchen, Stove, Sink">
@@ -911,11 +832,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #316</p>
-            <h3>Vintage Car Exhibit</h3>
-          </div>
-          <p class="case-meta">Photorealistic <span aria-hidden="true">&middot;</span> Push in</p>
+          <h3>Vintage Car Exhibit</h3>
+          <p class="case-meta">I2V &middot; Push in</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_0316/t_layout_poster.jpg" alt="T-layout preview for Vintage Car Exhibit">
@@ -932,11 +850,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #1175</p>
-            <h3>Serene Garden View</h3>
-          </div>
-          <p class="case-meta">Anime <span aria-hidden="true">&middot;</span> Move right</p>
+          <h3>Serene Garden View</h3>
+          <p class="case-meta">Anime &middot; Move right</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_1175/t_layout_poster.jpg" alt="T-layout preview for Serene Garden View">
@@ -953,11 +868,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #1156</p>
-            <h3>Bright Living Room</h3>
-          </div>
-          <p class="case-meta">Cyberpunk game <span aria-hidden="true">&middot;</span> Push in</p>
+          <h3>Bright Living Room</h3>
+          <p class="case-meta">Cyberpunk &middot; Push in</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_1156/t_layout_poster.jpg" alt="T-layout preview for Bright Living Room">
@@ -974,11 +886,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #1267</p>
-            <h3>Garden Oasis</h3>
-          </div>
-          <p class="case-meta">Anime <span aria-hidden="true">&middot;</span> Move right</p>
+          <h3>Garden Oasis</h3>
+          <p class="case-meta">Anime &middot; Move right</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_1267/t_layout_poster.jpg" alt="T-layout preview for Garden Oasis">
@@ -995,11 +904,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #1167</p>
-            <h3>Sunlit Living Room</h3>
-          </div>
-          <p class="case-meta">Chinese ink painting <span aria-hidden="true">&middot;</span> Move right</p>
+          <h3>Sunlit Living Room</h3>
+          <p class="case-meta">Ink wash &middot; Move right</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_1167/t_layout_poster.jpg" alt="T-layout preview for Sunlit Living Room">
@@ -1016,11 +922,8 @@
       </article>
       <article class="gallery-case" data-mode="i2v">
         <header class="gallery-case-header">
-          <div>
-            <p class="case-kicker">I2V &middot; WorldScore-Static #1108</p>
-            <h3>Modern Bedroom</h3>
-          </div>
-          <p class="case-meta">Cyberpunk game <span aria-hidden="true">&middot;</span> Push in</p>
+          <h3>Modern Bedroom</h3>
+          <p class="case-meta">Cyberpunk &middot; Push in</p>
         </header>
         <figure class="interactive-viewer" data-t-viewer>
           <img class="viewer-poster" src="assets/cases/i2v_worldscore_1108/t_layout_poster.jpg" alt="T-layout preview for Modern Bedroom">
@@ -1045,7 +948,7 @@
           <div>
             <p class="eyebrow">Citation</p>
             <h2 class="display-title" id="citation-title">BibTeX</h2>
-            <p class="citation-note">Proceedings of the AAAI Conference on Artificial Intelligence (AAAI), 2027.</p>
+            <p class="citation-note">AAAI 2027 &middot; arXiv:2612.16406</p>
           </div>
           <div class="bibtex-wrap">
             <div class="bibtex-bar">
@@ -1069,7 +972,7 @@
   <footer class="footer">
     <div class="shell footer-inner">
       <a class="footer-brand" href="#top"><img src="assets/favicon.svg" alt="" width="22" height="22"><span>WorldWithin</span></a>
-      <p>AAAI 2027 &middot; Shanghai Jiao Tong University &middot; Xiamen University &middot; VAST</p>
+      <p>AAAI 2027 &middot; SJTU &middot; XMU &middot; VAST &middot; Demo music: &ldquo;Berlin Town&rdquo; by Kjartan Abel (CC-BY)</p>
     </div>
   </footer>
   <dialog class="figure-dialog" data-figure-dialog aria-labelledby="figure-dialog-title">
