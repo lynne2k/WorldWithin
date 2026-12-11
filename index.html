@@ -13,6 +13,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    @font-face { font-family:"Archivo Black"; font-style:normal; font-weight:400; font-display:swap; src:url("assets/fonts/ArchivoBlack-400.woff2") format("woff2"); }
+    @font-face { font-family:"Anton"; font-style:normal; font-weight:400; font-display:swap; src:url("assets/fonts/Anton-400.woff2") format("woff2"); }
+    @font-face { font-family:"Plus Jakarta Sans"; font-style:normal; font-weight:700; font-display:swap; src:url("assets/fonts/PlusJakartaSans-700.woff2") format("woff2"); }
+    @font-face { font-family:"Plus Jakarta Sans"; font-style:normal; font-weight:800; font-display:swap; src:url("assets/fonts/PlusJakartaSans-800.woff2") format("woff2"); }
+    @font-face { font-family:"JetBrains Mono"; font-style:normal; font-weight:700; font-display:swap; src:url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); }
     :root {
       --night:#0c0a14;
       --night-elev:#130f1f;
@@ -66,14 +71,8 @@
     .cinematic-media video { width:100%; height:100%; display:block; object-fit:cover; filter:saturate(.86) contrast(1.04) brightness(.58); }
     .cinematic-wash { position:absolute; inset:0; background:radial-gradient(ellipse 88% 76% at 50% 42%,rgba(42,16,66,.26) 0%,rgba(12,10,20,.78) 100%); }
     .cinematic-logo { position:absolute; inset:66px 24px 44px; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transform-origin:center; will-change:transform,opacity; }
-    .ww-mark { position:relative; width:470px; height:252px; margin:0 auto 2px; }
-    .ww-letter { position:absolute; top:0; font:400 264px/1 var(--font-ww); }
-    .ww-letter-left { z-index:0; left:8px; color:#f9f4ff; }
-    .ww-letter-color { left:178px; top:28px; }
-    .ww-letter-color-outline { color:transparent; }
-    .ww-letter-color-outline-outer { z-index:1; -webkit-text-stroke:.095em #18052b; }
-    .ww-letter-color-outline-inner { z-index:2; -webkit-text-stroke:.052em #fff; }
-    .ww-letter-color-fill { z-index:3; color:transparent; background:linear-gradient(180deg,#4460ca 0%,#703fbb 20%,#a938bb 34%,#cd46a0 46%,#ec709b 57%,#fc6d7d 70%,#ff9150 86%,#ffa250 100%); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .ww-mark { width:min(490px,84vw); margin:0 auto 6px; filter:drop-shadow(0 10px 28px rgba(181,48,104,.24)); }
+    .ww-mark-svg { display:block; width:100%; height:auto; overflow:visible; }
     .cinematic-logo h1 { margin:0; color:var(--cream); font:400 42px/1 var(--font-display); letter-spacing:.12em; text-transform:uppercase; }
     .cinematic-paper-title { max-width:740px; margin:12px auto 0; color:rgba(255,246,236,.92); font-size:18px; line-height:1.45; font-weight:500; }
     .hero-release { display:inline-flex; align-items:center; gap:16px; margin:18px 0 0; color:var(--gold); font:400 24px/1 var(--font-display); letter-spacing:.22em; text-transform:uppercase; }
@@ -270,9 +269,7 @@
       .site-nav { min-height:58px; }
       .nav-links { gap:16px; font-size:11px; letter-spacing:.12em; }
       .cinematic-hero { height:200vh; }
-      .ww-mark { width:410px; height:230px; }
-      .ww-letter { font-size:228px; }
-      .ww-letter-color { left:155px; top:24px; }
+      .ww-mark { width:min(420px,82vw); }
       .cinematic-logo h1 { font-size:36px; }
       .cinematic-paper-title { max-width:620px; font-size:16.5px; }
       .credits-strip,.manifesto-grid,.spread-header,.editorial-break,.citation-grid,.method-split,.phase-one-split { grid-template-columns:1fr; gap:24px; }
@@ -292,10 +289,7 @@
       .cinematic-hero { height:185vh; }
       .cinematic-stage { min-height:600px; }
       .cinematic-logo { inset:58px 18px 0; }
-      .ww-mark { width:315px; height:180px; }
-      .ww-letter { font-size:170px; }
-      .ww-letter-left { left:4px; }
-      .ww-letter-color { left:116px; top:18px; }
+      .ww-mark { width:min(320px,82vw); }
       .cinematic-logo h1 { font-size:30px; }
       .cinematic-paper-title { font-size:15px; }
       .hero-release { font-size:19px; gap:12px; margin-top:14px; }
@@ -346,10 +340,24 @@
         </div>
         <div class="cinematic-logo" data-cinematic-logo>
           <div class="ww-mark" aria-hidden="true">
-            <span class="ww-letter ww-letter-left">W</span>
-            <span class="ww-letter ww-letter-color ww-letter-color-outline ww-letter-color-outline-outer">W</span>
-            <span class="ww-letter ww-letter-color ww-letter-color-outline ww-letter-color-outline-inner">W</span>
-            <span class="ww-letter ww-letter-color ww-letter-color-fill">W</span>
+            <svg class="ww-mark-svg" viewBox="482 95 928 492" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hero-ww-grad" x1="0" y1="160" x2="0" y2="541" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4460ca"/>
+                  <stop offset="20%" stop-color="#703fbb"/>
+                  <stop offset="34%" stop-color="#a938bb"/>
+                  <stop offset="46%" stop-color="#cd46a0"/>
+                  <stop offset="57%" stop-color="#ec709b"/>
+                  <stop offset="70%" stop-color="#fc6d7d"/>
+                  <stop offset="86%" stop-color="#ff9150"/>
+                  <stop offset="100%" stop-color="#ffa250"/>
+                </linearGradient>
+              </defs>
+              <text x="513" y="486" font-family="'Archivo Black', Impact, sans-serif" font-size="520" font-weight="400" fill="#f9f4ff">W</text>
+              <text x="847" y="541" font-family="'Archivo Black', Impact, sans-serif" font-size="520" font-weight="400" fill="none" stroke="#18052b" stroke-width="49" stroke-linejoin="round">W</text>
+              <text x="847" y="541" font-family="'Archivo Black', Impact, sans-serif" font-size="520" font-weight="400" fill="none" stroke="#ffffff" stroke-width="27" stroke-linejoin="round">W</text>
+              <text x="847" y="541" font-family="'Archivo Black', Impact, sans-serif" font-size="520" font-weight="400" fill="url(#hero-ww-grad)">W</text>
+            </svg>
           </div>
           <h1 id="project-title">WorldWithin</h1>
           <p class="cinematic-paper-title">Native 3D Scene Generation in World Space with Video Diffusion Priors</p>
